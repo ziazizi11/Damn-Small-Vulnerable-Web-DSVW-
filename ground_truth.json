@@ -1,0 +1,191 @@
+[
+  {
+    "id": "VULN-001",
+    "file": "dsvw.py",
+    "line": 8,
+    "cwe": "CWE-79",
+    "type": "DOM-Based Cross-Site Scripting (XSS)",
+    "severity": "Medium",
+    "description": "DOM-based XSS in HTML_PREFIX using unescaped document.location.hash passed to document.write"
+  },
+  {
+    "id": "VULN-002",
+    "file": "dsvw.py",
+    "line": 9,
+    "cwe": "CWE-798",
+    "type": "Hardcoded Credentials",
+    "severity": "High",
+    "description": "Hardcoded plaintext user passwords stored in USERS_XML"
+  },
+  {
+    "id": "VULN-003",
+    "file": "dsvw.py",
+    "line": 22,
+    "cwe": "CWE-89",
+    "type": "SQL Injection",
+    "severity": "Critical",
+    "description": "Unsanitized SQL query string concatenation via '?id=' parameter (Boolean, Time-based, and UNION SQLi)"
+  },
+  {
+    "id": "VULN-004",
+    "file": "dsvw.py",
+    "line": 25,
+    "cwe": "CWE-79",
+    "type": "Reflected Cross-Site Scripting (XSS)",
+    "severity": "Medium",
+    "description": "Unescaped reflection of '?v=' parameter into HTML response (also enables Frame Injection and Clickjacking)"
+  },
+  {
+    "id": "VULN-005",
+    "file": "dsvw.py",
+    "line": 27,
+    "cwe": "CWE-502",
+    "type": "Insecure Deserialization",
+    "severity": "Critical",
+    "description": "Unsafe pickle.loads() on user-controlled '?object=' parameter allowing remote code execution"
+  },
+  {
+    "id": "VULN-006",
+    "file": "dsvw.py",
+    "line": 29,
+    "cwe": "CWE-22",
+    "type": "Path Traversal / SSRF",
+    "severity": "High",
+    "description": "Unvalidated '?path=' parameter passed to open() and urllib FETCH() (Path Traversal, SSRF, and Source Code/Full Path Disclosure)"
+  },
+  {
+    "id": "VULN-007",
+    "file": "dsvw.py",
+    "line": 31,
+    "cwe": "CWE-78",
+    "type": "OS Command Injection",
+    "severity": "Critical",
+    "description": "Command injection via subprocess.run(..., shell=True) with concatenated '?domain=' parameter"
+  },
+  {
+    "id": "VULN-008",
+    "file": "dsvw.py",
+    "line": 33,
+    "cwe": "CWE-611",
+    "type": "XML External Entity (XXE)",
+    "severity": "High",
+    "description": "Unsafe lxml.etree.XMLParser(load_dtd=True, resolve_entities=True, no_network=False) parsing '?xml=' input"
+  },
+  {
+    "id": "VULN-009",
+    "file": "dsvw.py",
+    "line": 35,
+    "cwe": "CWE-643",
+    "type": "XPath Injection",
+    "severity": "High",
+    "description": "Unsanitized '?name=' parameter interpolated directly into lxml .xpath() query"
+  },
+  {
+    "id": "VULN-010",
+    "file": "dsvw.py",
+    "line": 38,
+    "cwe": "CWE-400",
+    "type": "Denial of Service (Resource Exhaustion)",
+    "severity": "Medium",
+    "description": "Unbounded memory allocation controlled by '?size=' parameter in string multiplication"
+  },
+  {
+    "id": "VULN-011",
+    "file": "dsvw.py",
+    "line": 42,
+    "cwe": "CWE-89",
+    "type": "SQL Injection",
+    "severity": "Critical",
+    "description": "Unsanitized '?comment=' parameter formatted into SQL INSERT query (also stores unescaped XSS payload)"
+  },
+  {
+    "id": "VULN-012",
+    "file": "dsvw.py",
+    "line": 46,
+    "cwe": "CWE-79",
+    "type": "Stored Cross-Site Scripting (XSS)",
+    "severity": "Medium",
+    "description": "Stored comments rendered into HTML table without escaping"
+  },
+  {
+    "id": "VULN-013",
+    "file": "dsvw.py",
+    "line": 48,
+    "cwe": "CWE-98",
+    "type": "Remote / Local File Inclusion",
+    "severity": "Critical",
+    "description": "Unvalidated '?include=' parameter read from local file or remote URL via open()/FETCH()"
+  },
+  {
+    "id": "VULN-014",
+    "file": "dsvw.py",
+    "line": 49,
+    "cwe": "CWE-94",
+    "type": "Arbitrary Code Execution (exec)",
+    "severity": "Critical",
+    "description": "Execution of arbitrary Python code via exec() from '?include=' source"
+  },
+  {
+    "id": "VULN-015",
+    "file": "dsvw.py",
+    "line": 55,
+    "cwe": "CWE-1336",
+    "type": "Server-Side Template Injection (Format String)",
+    "severity": "Critical",
+    "description": "User-controlled '?tmpl=' string passed to .format(open(__file__), os) exposing file and os objects"
+  },
+  {
+    "id": "VULN-016",
+    "file": "dsvw.py",
+    "line": 59,
+    "cwe": "CWE-79",
+    "type": "Cross-Site Scripting (JSONP)",
+    "severity": "Medium",
+    "description": "Unvalidated '?callback=' parameter prepended to /users.json JSONP response"
+  },
+  {
+    "id": "VULN-017",
+    "file": "dsvw.py",
+    "line": 61,
+    "cwe": "CWE-89",
+    "type": "SQL Injection (Login Bypass)",
+    "severity": "Critical",
+    "description": "Unsanitized password parameter concatenated into SQL query in /login endpoint (Login Bypass and HPP)"
+  },
+  {
+    "id": "VULN-018",
+    "file": "dsvw.py",
+    "line": 62,
+    "cwe": "CWE-330",
+    "type": "Weak Cryptography (Weak PRNG)",
+    "severity": "Medium",
+    "description": "Predictable random.choices() used instead of secrets module to generate SESSIONID"
+  },
+  {
+    "id": "VULN-019",
+    "file": "dsvw.py",
+    "line": 70,
+    "cwe": "CWE-601",
+    "type": "Unvalidated Redirect",
+    "severity": "Medium",
+    "description": "Open redirect via unvalidated '?redir=' parameter set directly into HTTP Location header"
+  },
+  {
+    "id": "VULN-020",
+    "file": "dsvw.py",
+    "line": 73,
+    "cwe": "CWE-693",
+    "type": "Security Misconfiguration",
+    "severity": "Low",
+    "description": "Explicitly disables browser XSS auditor with X-XSS-Protection: 0 header"
+  },
+  {
+    "id": "VULN-021",
+    "file": "dsvw.py",
+    "line": 74,
+    "cwe": "CWE-113",
+    "type": "HTTP Header Injection",
+    "severity": "Medium",
+    "description": "Unvalidated '?charset=' parameter interpolated into Content-Type HTTP response header"
+  }
+]
